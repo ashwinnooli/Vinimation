@@ -1,0 +1,12 @@
+import { Application, Container, Graphics } from 'pixi.js';
+const app = new Application();
+await app.init({width:960,height:540,background:0x39475e,antialias:true});
+document.querySelector('#stage')!.appendChild(app.canvas);
+const room = new Graphics().rect(0,360,960,180).fill(0x76665d).rect(80,55,250,250).fill(0xc0d9e8).rect(200,55,8,250).fill(0x39475e).rect(80,175,250,8).fill(0x39475e);
+app.stage.addChild(room);
+const character = new Container(); character.position.set(480,340);
+const body = new Graphics().roundRect(-65,-60,130,160,25).fill(0x54749a).ellipse(0,-110,48,57).fill(0xe9b38e).ellipse(0,-145,51,32).fill(0x292737);
+const eyes = new Graphics().ellipse(-17,-112,5,7).fill(0x292737).ellipse(17,-112,5,7).fill(0x292737);
+character.addChild(body,eyes); app.stage.addChild(character);
+let elapsed=0;
+app.ticker.add(t=>{elapsed+=t.deltaMS/1000; const phase=elapsed%10; character.y=340+Math.sin(phase*Math.PI)*1.5; eyes.scale.y=(phase>3&&phase<3.15)||(phase>7&&phase<7.15)?0.12:1; eyes.y=-112*(1-eyes.scale.y);});

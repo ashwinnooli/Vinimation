@@ -1,0 +1,2 @@
+# Asset guidelines
+Use stable IDs and lowercase filenames, e.g. character_001_eyes_open_v001.png. Preserve editable Procreate/PSD masters separately from exported PNGs. Use sRGB, transparent PNG for sprites, and consistent registration points. Record asset origins and permissions. Do not overwrite approved versions. Keep large masters and renders in a mirrored Drive folder; record links in the relevant character or scene document.
